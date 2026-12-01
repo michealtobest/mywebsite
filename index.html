@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOBEST — Marketing Automation &amp; Business Systems Studio</title>
+  <meta name="description" content="Tobest is an independent Marketing Automation & Business Systems Studio connecting CRMs, sales funnels, email platforms, and APIs into automated revenue engines." />
+
+  <!-- Google Fonts: Syne, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: '#07060A',
+            surface: '#0E0C14',
+            elevated: '#14111C',
+            inputBg: '#110E18',
+            ink: '#F4F3F8',
+            muted: '#9A95A8',
+            brandViolet: '#66199E',
+            brandMagenta: '#DA1E61',
+            brandAmber: '#FF8A1D',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --brand-grad: linear-gradient(135deg, #66199E 0%, #DA1E61 52%, #FF8A1D 100%);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hover-border: rgba(218, 30, 97, 0.35);
+    }
+
+    body {
+      background-color: #07060A;
+      color: #F4F3F8;
+    }
+
+    .brand-grad-bg {
+      background: var(--brand-grad);
+    }
+
+    .brand-grad-text {
+      background: linear-gradient(135deg, #D07CFF 0%, #DA1E61 52%, #FF8A1D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hairline {
+      border-color: var(--hairline);
+    }
+
+    .card-surface {
+      background-color: #14111C;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card-surface:hover {
+      border-color: rgba(218, 30, 97, 0.35);
+    }
+
+    /* Subtle scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Dark Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07060A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #231E30;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #362E48;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-brandMagenta selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-canvas/85 backdrop-blur-md border-b hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" id="nav-logo-slot" class="inline-flex items-center gap-3 focus:outline-none" aria-label="Tobest Home">
+        <!-- Populated via SITE_CONFIG.logoUrl or inline SVG -->
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 lg:gap-10">
+        <a href="#capabilities" class="text-sm font-medium text-muted hover:text-ink transition-colors">Capabilities</a>
+        <a href="#platforms" class="text-sm font-medium text-muted hover:text-ink transition-colors">Platforms</a>
+        <a href="#work" class="text-sm font-medium text-muted hover:text-ink transition-colors">Work</a>
+        <a href="#process" class="text-sm font-medium text-muted hover:text-ink transition-colors">Process</a>
+        <a href="#faq" class="text-sm font-medium text-muted hover:text-ink transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Primary CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" data-booking-link class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg brand-grad-bg text-white text-sm font-semibold tracking-tight hover:opacity-90 transition-opacity">
+          Start a Project
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg border hairline bg-surface text-ink hover:border-white/20 transition-colors">
+          <svg id="menu-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t hairline bg-canvas px-5 pt-4 pb-6 space-y-2">
+      <a href="#capabilities" class="mobile-nav-link block py-2.5 text-sm font-medium text-muted hover:text-ink">Capabilities</a>
+      <a href="#platforms" class="mobile-nav-link block py-2.5 text-sm font-medium text-muted hover:text-ink">Platforms</a>
+      <a href="#work" class="mobile-nav-link block py-2.5 text-sm font-medium text-muted hover:text-ink">Work</a>
+      <a href="#process" class="mobile-nav-link block py-2.5 text-sm font-medium text-muted hover:text-ink">Process</a>
+      <a href="#faq" class="mobile-nav-link block py-2.5 text-sm font-medium text-muted hover:text-ink">FAQ</a>
+      <div class="pt-3 border-t hairline">
+        <a href="#contact" data-booking-link class="mobile-nav-link w-full inline-flex items-center justify-center px-5 py-3 rounded-lg brand-grad-bg text-white text-sm font-semibold">
+          Start a Project
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =================================================================== -->
+    <!-- 1. HERO SECTION                                                     -->
+    <!-- =================================================================== -->
+    <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 overflow-hidden border-b hairline">
+      <!-- Subtle ambient violet-crimson wash -->
+      <div class="pointer-events-none absolute -top-28 right-[-8%] w-[520px] h-[520px] sm:w-[680px] sm:h-[680px] rounded-full opacity-[0.15] blur-[130px]" style="background: radial-gradient(circle, #DA1E61 0%, #66199E 55%, transparent 75%);"></div>
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-6 space-y-7">
+            <p class="font-mono text-xs font-medium uppercase tracking-[0.18em] text-brandMagenta">
+              MARKETING AUTOMATION &amp; BUSINESS SYSTEMS
+            </p>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.6rem] leading-[1.06] tracking-[-0.03em] text-ink">
+              We Architect <span class="brand-grad-text">Automated</span> Revenue Engines.
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+              Most businesses don't have a traffic problem—they have an operational leak. We connect your CRMs, sales funnels, email platforms, and APIs so leads never slip through the cracks and onboarding runs hands-free.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a href="#contact" data-booking-link class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg brand-grad-bg text-white text-sm font-semibold tracking-tight hover:opacity-90 transition-opacity">
+                Book a Systems Audit
+              </a>
+              <a href="#work" class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg border hairline bg-surface text-ink text-sm font-medium hover:border-brandMagenta/50 transition-colors">
+                Explore Case Studies
+              </a>
+            </div>
+
+            <!-- Restrained 3-Item Studio Proof Strip -->
+            <div class="pt-6 border-t hairline grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <div class="font-display font-bold text-base text-ink">4+ Years</div>
+                <div class="text-xs text-muted mt-0.5">Systems Implementation</div>
+              </div>
+              <div>
+                <div class="font-display font-bold text-base text-ink">20+ Platforms</div>
+                <div class="text-xs text-muted mt-0.5">Connected Ecosystems</div>
+              </div>
+              <div>
+                <div class="font-display font-bold text-base text-ink">AMA &amp; DMI</div>
+                <div class="text-xs text-muted mt-0.5">Digital Marketing Pro Certified</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Sculptural Animated Node-and-Signal Topology Canvas -->
+          <div class="lg:col-span-6">
+            <div id="hero-topology-wrap" class="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[6/5] rounded-2xl bg-surface/80 border hairline overflow-hidden">
+              <canvas id="topology-canvas" class="block w-full h-full" aria-label="Automated revenue engine topology connecting CRM, Funnel, API Webhook, Email Lifecycle, and Fulfillment"></canvas>
+              <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at center, transparent 58%, rgba(7,6,10,0.65) 100%);"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. THE OPERATIONAL LEAK (4-COLUMN HORIZONTAL HAIRLINE GRID)         -->
+    <!-- =================================================================== -->
+    <section class="py-20 sm:py-24 bg-surface border-b hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="reveal max-w-2xl mb-12 sm:mb-14">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-muted mb-3">THE OPERATIONAL LEAK</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-ink">
+            What quietly drains revenue every day.
+          </h2>
+        </div>
+
+        <div class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l hairline">
+          <!-- Leak 01 -->
+          <div class="p-6 sm:p-7 border-r border-b hairline bg-canvas/40">
+            <span class="font-mono text-xs text-brandMagenta">01</span>
+            <h3 class="font-display font-bold text-lg text-ink mt-4 mb-2.5 leading-snug">
+              Disconnected Tools &amp; Manual Data Entry
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Your checkout, CRM, email tool, and community don't speak to each other—forcing your team into repetitive copy-pasting and human error.
+            </p>
+          </div>
+
+          <!-- Leak 02 -->
+          <div class="p-6 sm:p-7 border-r border-b hairline bg-canvas/40">
+            <span class="font-mono text-xs text-brandMagenta">02</span>
+            <h3 class="font-display font-bold text-lg text-ink mt-4 mb-2.5 leading-snug">
+              Unmonitored CRM Pipelines &amp; Slow Follow-Up
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Qualified leads submit forms or book calls, then sit in cluttered stages without automated SMS/email follow-up or clear pipeline ownership.
+            </p>
+          </div>
+
+          <!-- Leak 03 -->
+          <div class="p-6 sm:p-7 border-r border-b hairline bg-canvas/40">
+            <span class="font-mono text-xs text-brandMagenta">03</span>
+            <h3 class="font-display font-bold text-lg text-ink mt-4 mb-2.5 leading-snug">
+              Broken Webhooks &amp; Friction-Heavy Onboarding
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              New buyers wait hours for portal logins, welcome emails, or community invites because fragile Zaps silently fail after checkout.
+            </p>
+          </div>
+
+          <!-- Leak 04 -->
+          <div class="p-6 sm:p-7 border-r border-b hairline bg-canvas/40">
+            <span class="font-mono text-xs text-brandMagenta">04</span>
+            <h3 class="font-display font-bold text-lg text-ink mt-4 mb-2.5 leading-snug">
+              Poorly Timed Emails &amp; Deliverability Leaks
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Missing SPF, DKIM, or DMARC records and unsegmented blasts send high-intent campaigns straight to spam instead of the primary inbox.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. CORE CAPABILITIES (4 DEEP INTERACTIVE TABS)                      -->
+    <!-- =================================================================== -->
+    <section id="capabilities" class="py-24 sm:py-32 border-b hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="reveal max-w-2xl mb-12">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-brandMagenta mb-3">CORE CAPABILITIES</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-ink">
+            Four technical pillars. Built to work as one.
+          </h2>
+          <p class="mt-4 text-base text-muted leading-relaxed">
+            Explore what we actually architect inside each layer of your marketing and operational stack.
+          </p>
+        </div>
+
+        <!-- Tab Selector Bar -->
+        <div class="reveal flex flex-wrap gap-2 sm:gap-3 border-b hairline pb-5 mb-8" role="tablist" aria-label="Core Capabilities">
+          <button type="button" role="tab" aria-selected="true" data-cap-tab="crm" class="cap-tab-btn px-4 py-2.5 rounded-lg text-sm font-medium transition-all">
+            01. GoHighLevel &amp; CRM
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-cap-tab="automation" class="cap-tab-btn px-4 py-2.5 rounded-lg text-sm font-medium transition-all">
+            02. Workflow Automation &amp; APIs
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-cap-tab="funnels" class="cap-tab-btn px-4 py-2.5 rounded-lg text-sm font-medium transition-all">
+            03. Sales &amp; Webinar Funnels
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-cap-tab="email" class="cap-tab-btn px-4 py-2.5 rounded-lg text-sm font-medium transition-all">
+            04. Lifecycle Email &amp; Deliverability
+          </button>
+        </div>
+
+        <!-- Active Capability Panel -->
+        <div id="capability-panel" class="reveal rounded-2xl bg-elevated border hairline p-6 sm:p-10 transition-opacity duration-200">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Left: Overview & Real Use Cases -->
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <span id="cap-kicker" class="font-mono text-xs uppercase tracking-[0.16em] text-brandAmber"></span>
+                <h3 id="cap-title" class="font-display font-bold text-2xl sm:text-3xl text-ink mt-2 tracking-tight"></h3>
+                <p id="cap-summary" class="mt-4 text-sm sm:text-base text-muted leading-relaxed"></p>
+              </div>
+
+              <div class="pt-4 border-t hairline">
+                <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-3">Real Use Cases</div>
+                <ul id="cap-usecases" class="space-y-2.5 text-sm text-ink/90"></ul>
+              </div>
+            </div>
+
+            <!-- Right: Concrete Deliverables & Platforms -->
+            <div class="lg:col-span-6 space-y-6 lg:border-l lg:hairline lg:pl-10">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-3">Concrete Deliverables</div>
+                <ul id="cap-deliverables" class="space-y-3 text-sm text-muted leading-relaxed"></ul>
+              </div>
+
+              <div class="pt-5 border-t hairline">
+                <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-3">Platforms &amp; Stack</div>
+                <div id="cap-tools" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="pt-2">
+                <button id="cap-inquire-btn" type="button" class="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-brandAmber transition-colors">
+                  <span>Scope a build in this area</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. PLATFORM ECOSYSTEM (INTERACTIVE FILTERABLE 24-PLATFORM GRID)     -->
+    <!-- =================================================================== -->
+    <section id="platforms" class="py-24 sm:py-32 bg-surface border-b hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-brandMagenta mb-3">PLATFORM ECOSYSTEM</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-ink">
+              We build inside your stack—not just one tool.
+            </h2>
+            <p class="mt-4 text-base text-muted leading-relaxed">
+              From GoHighLevel and HubSpot to Klaviyo, Omnisend, Zapier, Make.com, ClickFunnels, and Systeme.io—we connect the tools your business already runs on.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="reveal flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter platforms by category">
+          <button type="button" data-plat-filter="all" class="plat-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all">All Platforms (24)</button>
+          <button type="button" data-plat-filter="crm" class="plat-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all">CRMs &amp; Funnels</button>
+          <button type="button" data-plat-filter="automation" class="plat-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all">Automation &amp; APIs</button>
+          <button type="button" data-plat-filter="email" class="plat-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all">Email &amp; Lifecycle</button>
+          <button type="button" data-plat-filter="commerce" class="plat-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all">Commerce &amp; Ops</button>
+        </div>
+
+        <!-- 24-Platform Grid -->
+        <div id="platform-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. SELECTED WORK / PORTFOLIO GRID                                   -->
+    <!-- =================================================================== -->
+    <section id="work" class="py-24 sm:py-32 border-b hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-brandMagenta mb-3">SELECTED WORK</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-ink">
+              Systems shipped across industries.
+            </h2>
+            <p class="mt-4 text-base text-muted leading-relaxed">
+              Click any project or the <span class="text-ink font-medium">+</span> icon to inspect the operational bottleneck, architecture built, and stack connected.
+            </p>
+          </div>
+
+          <!-- Work Filters -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter case studies">
+            <button type="button" data-work-filter="all" class="work-filter-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-all">All Work</button>
+            <button type="button" data-work-filter="crm-funnels" class="work-filter-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-all">CRM &amp; Funnels</button>
+            <button type="button" data-work-filter="automation" class="work-filter-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-all">Automation &amp; APIs</button>
+            <button type="button" data-work-filter="email" class="work-filter-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-all">Email &amp; Lifecycle</button>
+          </div>
+        </div>
+
+        <!-- 6-Project Grid -->
+        <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. WHO WE BUILD FOR (4 CLEAN INDUSTRY COLUMNS)                      -->
+    <!-- =================================================================== -->
+    <section class="py-20 sm:py-24 bg-surface border-b hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="reveal max-w-2xl mb-12">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-muted mb-3">WHO WE BUILD FOR</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-ink">
+            Tailored to how your business generates revenue.
+          </h2>
+        </div>
+
+        <div class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="card-surface rounded-xl p-6 space-y-3">
+            <span class="font-mono text-[11px] text-brandAmber uppercase tracking-wider">01 / Education</span>
+            <h3 class="font-display font-bold text-lg text-ink">Coaches &amp; Online Educators</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Evergreen &amp; live webinars, course/membership fulfillment, and automated community sync across ClickFunnels, Kajabi, Heartbeat, and GHL.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-xl p-6 space-y-3">
+            <span class="font-mono text-[11px] text-brandAmber uppercase tracking-wider">02 / Commerce</span>
+            <h3 class="font-display font-bold text-lg text-ink">E-Commerce &amp; Digital Creators</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Klaviyo &amp; Omnisend behavioral flows, abandoned cart recovery, post-purchase sequences, and digital product launch funnels.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-xl p-6 space-y-3">
+            <span class="font-mono text-[11px] text-brandAmber uppercase tracking-wider">03 / Software</span>
+            <h3 class="font-display font-bold text-lg text-ink">SaaS &amp; Tech Companies</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Trial activation sequences, onboarding automation, webhook-driven lifecycle segmentation, and retention drips that reduce churn.
+            </p>
+          </div>
+
+          <div class="card-surface rounded-xl p-6 space-y-3">
+            <span class="font-mono text-[11px] text-brandAmber uppercase tracking-wider">04 / Advisory</span>
+            <h3 class="font-display font-bold text-lg text-ink">B2B Services, Clinics &amp; Real Estate</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Structured lead pipelines, HubSpot &amp; GoHighLevel appointment booking, patient/client reminders, and multi-channel follow-up.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. ENGINEERING STANDARD & ENGAGEMENT MODELS (#process)              -->
+    <!-- =================================================================== -->
+    <section id="process" class="py-24 sm:py-32 border-b hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <!-- Top Row: Engineering Standard -->
+        <div class="reveal max-w-2xl mb-12">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-brandMagenta mb-3">HOW WE WORK</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-ink">
+            Our engineering standard &amp; engagement models.
+          </h2>
+        </div>
+
+        <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 pb-16 border-b hairline">
+          <div class="space-y-3">
+            <span class="font-mono text-xs text-brandAmber">PRINCIPLE 01</span>
+            <h3 class="font-display font-bold text-xl text-ink">Diagnostic First</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              We don't just follow tasks blindly. We audit your funnel, CRM, and automation logic first to spot structural leaks before they cost you leads or revenue.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <span class="font-mono text-xs text-brandAmber">PRINCIPLE 02</span>
+            <h3 class="font-display font-bold text-xl text-ink">Documented &amp; Scalable</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Clean naming conventions, fallback error logic, and clear handover documentation so your internal team can easily understand and maintain every workflow.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <span class="font-mono text-xs text-brandAmber">PRINCIPLE 03</span>
+            <h3 class="font-display font-bold text-xl text-ink">End-to-End Tested</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Every trigger, webhook payload, conditional branch, and confirmation email is rigorously tested across live scenarios before a single prospect enters.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Row: 3 Engagement Paths -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Model 1 -->
+          <div class="card-surface rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-muted">Engagement 01</span>
+              <h3 class="font-display font-bold text-xl text-ink mt-2">Focused System Sprint</h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Ideal for a single high-impact build: one sales/webinar funnel, a Zapier/Make/Pabbly integration, or an email deliverability &amp; DNS overhaul.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-ink/90">
+                <li class="flex items-start gap-2.5"><span class="text-brandMagenta">+</span><span>Fixed scope &amp; rapid turnaround</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brandMagenta">+</span><span>End-to-end QA &amp; live trigger testing</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brandMagenta">+</span><span>Loom walkthrough &amp; handover notes</span></li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-5 border-t hairline">
+              <button type="button" data-scope-preset="Focused System Sprint" class="scope-trigger w-full py-3 rounded-lg border hairline bg-surface text-sm font-semibold text-ink hover:border-brandMagenta/60 hover:bg-brandMagenta/10 transition-all">
+                Inquire about this model
+              </button>
+            </div>
+          </div>
+
+          <!-- Model 2 (Featured) -->
+          <div class="rounded-2xl p-7 bg-elevated border border-brandMagenta/40 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs uppercase tracking-wider text-brandAmber">Engagement 02</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded bg-brandMagenta/15 text-brandMagenta border border-brandMagenta/30">Most Common</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink mt-2">Full Revenue Architecture</h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Complete CRM, funnel, automation, and lifecycle email build from the ground up—engineered so lead capture, follow-up, and onboarding run as one engine.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-ink/90">
+                <li class="flex items-start gap-2.5"><span class="text-brandAmber">+</span><span>Full CRM + Funnel + Email + API architecture</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brandAmber">+</span><span>SPF/DKIM/DMARC &amp; tracking verification</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brandAmber">+</span><span>Full SOP documentation &amp; team training</span></li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-5 border-t hairline">
+              <button type="button" data-scope-preset="Full Revenue Architecture" class="scope-trigger w-full py-3 rounded-lg brand-grad-bg text-sm font-semibold text-white hover:opacity-90 transition-opacity">
+                Inquire about this model
+              </button>
+            </div>
+          </div>
+
+          <!-- Model 3 -->
+          <div class="card-surface rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-muted">Engagement 03</span>
+              <h3 class="font-display font-bold text-xl text-ink mt-2">Ongoing Systems Partner</h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Dedicated monthly retainer for growing brands launching new offers, scaling ad spend, and needing continuous CRM, email, and automation optimization.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-ink/90">
+                <li class="flex items-start gap-2.5"><span class="text-brandMagenta">+</span><span>New campaign funnels &amp; workflow rollouts</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brandMagenta">+</span><span>Proactive webhook &amp; deliverability monitoring</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brandMagenta">+</span><span>Priority troubleshooting &amp; monthly reviews</span></li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-5 border-t hairline">
+              <button type="button" data-scope-preset="Ongoing Systems Partner" class="scope-trigger w-full py-3 rounded-lg border hairline bg-surface text-sm font-semibold text-ink hover:border-brandMagenta/60 hover:bg-brandMagenta/10 transition-all">
+                Inquire about this model
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. CLIENT FEEDBACK & VIDEO TESTIMONIAL                              -->
+    <!-- =================================================================== -->
+    <section id="reviews" class="py-24 sm:py-32 bg-surface border-b hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="reveal max-w-2xl mb-12">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-brandMagenta mb-3">CLIENT PERSPECTIVES</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-ink">
+            What partners say after launch.
+          </h2>
+        </div>
+
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Dedicated Video Testimonial Slot -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-elevated border hairline overflow-hidden">
+              <div id="video-testimonial-slot" class="relative w-full aspect-video bg-canvas flex items-center justify-center overflow-hidden">
+                <!-- Populated from SITE_CONFIG.testimonialVideoUrl -->
+              </div>
+              <div class="p-6 border-t hairline space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-brandAmber">Featured Video Perspective</div>
+                <p class="text-sm text-muted leading-relaxed">
+                  Hear directly from a client on how structured CRM, funnel, and automation architecture transformed their day-to-day operations.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3 Authentic Client Testimonials (Zero Upwork Branding) -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Testimonial 1 -->
+            <blockquote class="card-surface rounded-2xl p-6 sm:p-7 space-y-4">
+              <p class="text-sm sm:text-base text-ink/95 leading-relaxed">
+                &ldquo;One of Tobiloba's greatest strengths is that he does not simply complete a checklist. As he learned more about my business and what I was trying to accomplish, he identified ways to improve the customer journey, automation, sales pages, and overall funnel—going above and beyond with buyer tracking and post-purchase automation. I would work with him again on any project requiring technical implementation combined with improving the overall customer experience.&rdquo;
+              </p>
+              <footer class="pt-3 border-t hairline flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-ink">Founder, Online Education &amp; Webinar Program</span>
+                <span class="font-mono text-muted">Funnel &amp; Automation Build</span>
+              </footer>
+            </blockquote>
+
+            <!-- Testimonial 2 -->
+            <blockquote class="card-surface rounded-2xl p-6 sm:p-7 space-y-4">
+              <p class="text-sm sm:text-base text-ink/95 leading-relaxed">
+                &ldquo;Great to work with—delivered a professional sales funnel implementation from start to finish. Worth every dollar, and looking forward to working together on the next project.&rdquo;
+              </p>
+              <footer class="pt-3 border-t hairline flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-ink">Digital Product &amp; E-Book Launch Client</span>
+                <span class="font-mono text-muted">Sales Funnel Implementation</span>
+              </footer>
+            </blockquote>
+
+            <!-- Testimonial 3 -->
+            <blockquote class="card-surface rounded-2xl p-6 sm:p-7 space-y-4">
+              <p class="text-sm sm:text-base text-ink/95 leading-relaxed">
+                &ldquo;Tobiloba was an excellent partner for our project. He truly listened to our team's vision, understood our goals from the very beginning, and translated those requirements into tangible results—delivering exactly what we needed to move forward.&rdquo;
+              </p>
+              <footer class="pt-3 border-t hairline flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-ink">Team Lead, iLoveKare</span>
+                <span class="font-mono text-muted">Acquisition Strategy &amp; Community</span>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. ABOUT TOBEST (EDITORIAL SPLIT LAYOUT)                            -->
+    <!-- =================================================================== -->
+    <section id="about" class="py-24 sm:py-32 border-b hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Left: Founder Photo Slot -->
+          <div class="lg:col-span-4">
+            <div class="max-w-xs mx-auto lg:mx-0 rounded-2xl bg-elevated border border-brandMagenta/25 overflow-hidden">
+              <div id="founder-photo-slot" class="w-full aspect-[4/5] bg-surface flex items-center justify-center overflow-hidden">
+                <!-- Populated from SITE_CONFIG.founderPhotoUrl or clean studio monogram -->
+              </div>
+              <div class="px-5 py-4 border-t hairline">
+                <div class="font-display font-bold text-base text-ink">Tobiloba Obembe</div>
+                <div class="text-xs text-muted mt-0.5">Founder &amp; Lead Systems Architect</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Concise Studio Narrative -->
+          <div class="lg:col-span-8 space-y-6">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-brandMagenta">ABOUT TOBEST</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-ink">
+              Technology should make business easier, not create more work.
+            </h2>
+
+            <div class="space-y-4 text-base text-muted leading-relaxed max-w-2xl">
+              <p class="text-ink/90">
+                Tobest is an independent Marketing Automation &amp; Business Systems Studio founded by Tobiloba Obembe. We bridge the gap between marketing strategy and technical execution.
+              </p>
+              <p>
+                With over four years of hands-on implementation experience supporting international businesses across coaching, e-commerce, SaaS, healthcare, and B2B advisory, we architect clean CRMs, conversion funnels, lifecycle email systems, and multi-app API integrations that scale without breaking.
+              </p>
+              <p>
+                Certified as a <span class="text-ink font-medium">Digital Marketing Pro</span> by the American Marketing Association (AMA) and the Digital Marketing Institute (DMI), every build is grounded in commercial outcomes—not just software settings.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 10. COMPREHENSIVE FAQ ACCORDION (#faq)                              -->
+    <!-- =================================================================== -->
+    <section id="faq" class="py-24 sm:py-32 bg-surface border-b hairline">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-brandMagenta mb-3">FREQUENTLY ASKED QUESTIONS</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-ink">
+            Clear answers before we build.
+          </h2>
+        </div>
+
+        <div id="faq-list" class="reveal divide-y hairline border-y hairline">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 11. CONTACT / BOOK A SYSTEMS AUDIT (#contact)                       -->
+    <!-- =================================================================== -->
+    <section id="contact" class="relative py-24 sm:py-32 overflow-hidden">
+      <!-- Subtle ambient radial wash -->
+      <div class="pointer-events-none absolute -bottom-24 left-[-8%] w-[480px] h-[480px] rounded-full opacity-[0.14] blur-[120px]" style="background: radial-gradient(circle, #66199E 0%, #DA1E61 55%, transparent 75%);"></div>
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="reveal rounded-2xl bg-surface border hairline p-6 sm:p-10 lg:p-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            <!-- Left Column: Invitation & 3-Step Summary -->
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-[0.18em] text-brandMagenta mb-3">BOOK A SYSTEMS AUDIT</p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-ink">
+                  Let's map out your system.
+                </h2>
+                <p class="mt-4 text-base text-muted leading-relaxed">
+                  Share your current stack and where leads or operations are stalling. We review every brief personally and reply within one business day.
+                </p>
+              </div>
+
+              <!-- Direct Email -->
+              <div class="flex items-center gap-3 pt-1">
+                <a id="contact-email-link" href="mailto:hello@tobest.digital" class="font-mono text-sm text-ink hover:text-brandAmber transition-colors">
+                  hello@tobest.digital
+                </a>
+                <button id="copy-email-btn" type="button" class="px-2.5 py-1 rounded border hairline bg-elevated font-mono text-[11px] text-muted hover:text-ink transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <!-- 3-Step Summary -->
+              <div class="pt-6 border-t hairline space-y-4">
+                <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">What happens next</div>
+                <ol class="space-y-3.5 text-sm text-muted">
+                  <li class="flex items-start gap-3">
+                    <span class="font-mono text-xs text-brandAmber mt-0.5">01</span>
+                    <span>We review your current tools, funnel flow, and operational bottleneck.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="font-mono text-xs text-brandAmber mt-0.5">02</span>
+                    <span>We send a direct calendar link or initial diagnostic observations within 24 hours.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="font-mono text-xs text-brandAmber mt-0.5">03</span>
+                    <span>You receive a clear implementation scope, timeline, and fixed investment.</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive Dark Form -->
+            <div class="lg:col-span-7">
+              <form id="contact-form" novalidate class="space-y-5">
+                <div id="form-error" class="hidden rounded-lg border border-brandMagenta/50 bg-brandMagenta/10 px-4 py-3 text-sm text-ink" role="alert">
+                  Please enter your name, a valid work email, and a brief summary of your project or bottleneck.
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="f-name" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Name *</label>
+                    <input id="f-name" type="text" required placeholder="Alex Morgan" class="w-full rounded-lg bg-inputBg border hairline px-4 py-3 text-sm text-ink placeholder:text-muted/50 focus:border-brandMagenta focus:outline-none transition-colors" />
+                  </div>
+                  <div>
+                    <label for="f-email" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Work Email *</label>
+                    <input id="f-email" type="email" required placeholder="alex@company.com" class="w-full rounded-lg bg-inputBg border hairline px-4 py-3 text-sm text-ink placeholder:text-muted/50 focus:border-brandMagenta focus:outline-none transition-colors" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="f-company" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Company / Website</label>
+                    <input id="f-company" type="text" placeholder="company.com" class="w-full rounded-lg bg-inputBg border hairline px-4 py-3 text-sm text-ink placeholder:text-muted/50 focus:border-brandMagenta focus:outline-none transition-colors" />
+                  </div>
+                  <div>
+                    <label for="f-scope" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Engagement Scope</label>
+                    <select id="f-scope" class="w-full rounded-lg bg-inputBg border hairline px-4 py-3 text-sm text-ink focus:border-brandMagenta focus:outline-none transition-colors">
+                      <option value="Focused System Sprint">Focused System Sprint</option>
+                      <option value="Full Revenue Architecture">Full Revenue Architecture</option>
+                      <option value="Ongoing Systems Partner">Ongoing Systems Partner</option>
+                      <option value="Systems Audit / Not Sure Yet">Systems Audit / Not Sure Yet</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Selectable Platform Pills -->
+                <div>
+                  <span class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">Platforms Involved (Select any)</span>
+                  <div id="platform-pills" class="flex flex-wrap gap-2">
+                    <!-- Populated via JS -->
+                  </div>
+                </div>
+
+                <div>
+                  <label for="f-details" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Bottleneck / Project Details *</label>
+                  <textarea id="f-details" rows="4" required placeholder="Tell us what tools you currently use, what feels broken or manual, and what you want automated..." class="w-full rounded-lg bg-inputBg border hairline px-4 py-3 text-sm text-ink placeholder:text-muted/50 focus:border-brandMagenta focus:outline-none transition-colors resize-y"></textarea>
+                </div>
+
+                <div class="pt-1">
+                  <button id="form-submit-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-lg brand-grad-bg text-white text-sm font-semibold tracking-tight hover:opacity-90 transition-opacity">
+                    Submit Systems Brief
+                  </button>
+                </div>
+              </form>
+
+              <!-- Confirmation State -->
+              <div id="form-confirmation" class="hidden space-y-5">
+                <div class="space-y-2">
+                  <span class="font-mono text-xs uppercase tracking-wider text-brandAmber">Brief Ready</span>
+                  <h3 id="confirm-title" class="font-display font-bold text-2xl text-ink">Thank you—your project brief is ready.</h3>
+                  <p id="confirm-desc" class="text-sm text-muted leading-relaxed">
+                    Send this brief directly via your email client or copy it below.
+                  </p>
+                </div>
+
+                <pre id="confirm-brief" class="rounded-xl bg-canvas border hairline p-4 text-xs text-muted whitespace-pre-wrap leading-relaxed font-mono"></pre>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <a id="confirm-mailto" href="mailto:hello@tobest.digital" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg brand-grad-bg text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+                    Send via Email
+                  </a>
+                  <button id="copy-brief-btn" type="button" class="px-5 py-2.5 rounded-lg border hairline bg-elevated text-sm font-medium text-ink hover:border-brandMagenta/50 transition-colors">
+                    Copy Project Brief
+                  </button>
+                  <button id="reset-form-btn" type="button" class="px-3 py-2.5 text-sm text-muted hover:text-ink transition-colors">
+                    Edit Brief
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 12. CLEAN MINIMAL FOOTER                                              -->
+  <!-- ===================================================================== -->
+  <footer class="border-t hairline bg-surface py-14">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b hairline">
+        <div class="space-y-3">
+          <a href="#top" id="footer-logo-slot" class="inline-flex items-center gap-3 focus:outline-none" aria-label="Tobest Home"></a>
+          <p class="text-sm text-muted max-w-sm">
+            Marketing Automation &amp; Business Systems Studio.
+          </p>
+        </div>
+
+        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6 text-sm text-muted">
+          <a href="#capabilities" class="hover:text-ink transition-colors">Capabilities</a>
+          <a href="#platforms" class="hover:text-ink transition-colors">Platforms</a>
+          <a href="#work" class="hover:text-ink transition-colors">Work</a>
+          <a href="#process" class="hover:text-ink transition-colors">Process</a>
+          <a href="#faq" class="hover:text-ink transition-colors">FAQ</a>
+          <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
+        </nav>
+
+        <div id="footer-socials" class="flex items-center gap-4 text-sm text-muted">
+          <!-- Populated from SITE_CONFIG.social -->
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
+        <p>&copy; 2026 Tobest Digital. All rights reserved.</p>
+        <button id="footer-top-btn" type="button" class="inline-flex items-center gap-1.5 text-muted hover:text-ink transition-colors">
+          <span>Back to top</span>
+          <span aria-hidden="true">&uarr;</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="floating-top-btn" type="button" aria-label="Back to top" class="fixed bottom-6 right-6 z-30 w-10 h-10 rounded-lg brand-grad-bg text-white flex items-center justify-center shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200 hover:opacity-90">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- CASE STUDY SLIDE-OVER DRAWER MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog" aria-labelledby="cm-title">
+    <div id="cm-backdrop" class="fixed inset-0 bg-canvas/85 backdrop-blur-sm"></div>
+
+    <div class="fixed inset-y-0 right-0 flex max-w-full pl-6 sm:pl-12">
+      <div class="w-screen max-w-2xl bg-surface border-l hairline shadow-2xl flex flex-col h-full overflow-hidden">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 border-b hairline flex items-start justify-between gap-4">
+          <div>
+            <p id="cm-category" class="font-mono text-xs uppercase tracking-[0.16em] text-brandAmber"></p>
+            <h3 id="cm-title" class="font-display font-bold text-xl sm:text-2xl text-ink mt-1 tracking-tight"></h3>
+          </div>
+          <button id="cm-close" type="button" aria-label="Close case study" class="w-9 h-9 rounded-full border hairline bg-elevated text-muted hover:text-ink flex items-center justify-center transition-colors shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-7">
+          <div id="cm-visual" class="w-full aspect-[16/10] rounded-xl bg-canvas border hairline overflow-hidden flex items-center justify-center"></div>
+
+          <div class="space-y-2">
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">01 / The Operational Bottleneck</div>
+            <p id="cm-bottleneck" class="text-sm sm:text-base text-ink/90 leading-relaxed"></p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">02 / System Architecture Built</div>
+            <ul id="cm-architecture" class="space-y-2.5 text-sm text-muted leading-relaxed"></ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">03 / Tech Stack Used</div>
+            <div id="cm-stack" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="rounded-xl bg-elevated border hairline p-4 space-y-1.5">
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-brandAmber">04 / Handover Standards</div>
+            <p id="cm-handover" class="text-sm text-muted leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="px-6 py-4 border-t hairline bg-canvas flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <span class="text-xs text-muted">Want a similar system built for your business?</span>
+          <button id="cm-cta" type="button" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg brand-grad-bg text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+            Book a Systems Audit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & CENTRAL SITE_CONFIG                               -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * SITE_CONFIG — PASTE YOUR LOGO, PHOTOS, VIDEO & WEBHOOK LINKS HERE
+     * =========================================================================
+     */
+    const SITE_CONFIG = {
+      logoUrl: "",                 // Replaces inline SVG logo in header & footer if filled
+      founderPhotoUrl: "",         // Founder headshot in About section
+      testimonialVideoUrl: "",     // YouTube, Vimeo, Loom, or direct .mp4 URL
+      testimonialVideoPoster: "",  // Optional poster image for the video testimonial
+      bookingUrl: "",              // Optional calendar link; scrolls smoothly to #contact if blank
+      webhookUrl: "",              // Optional GHL / Pabbly / Make / Zapier webhook (POST JSON)
+      email: "hello@tobest.digital",
+      social: {
+        linkedin: "",
+        x: "",
+        youtube: "",
+      },
+      caseStudyImages: {
+        webinar: "",
+        winery: "",
+        ghlCoach: "",
+        ecommerceEmail: "",
+        postPurchase: "",
+        multiBrandOps: "",
+      },
+    };
+
+    /**
+     * =========================================================================
+     * CRISP INLINE SVG RECREATION OF THE TOBEST 3-PIECE WING-T LOGO
+     * =========================================================================
+     */
+    function getTobestLogoSVG(suffix) {
+      return `
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="tb-top-${suffix}" x1="6" y1="22" x2="59" y2="5" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#DA1E61" />
+              <stop offset="100%" stop-color="#FF8A1D" />
+            </linearGradient>
+            <linearGradient id="tb-mid-${suffix}" x1="12" y1="36" x2="49" y2="18" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#66199E" />
+              <stop offset="55%" stop-color="#DA1E61" />
+              <stop offset="100%" stop-color="#FF8A1D" />
+            </linearGradient>
+            <linearGradient id="tb-stem-${suffix}" x1="25" y1="59" x2="33" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#66199E" />
+              <stop offset="100%" stop-color="#DA1E61" />
+            </linearGradient>
+          </defs>
+          <!-- Top wide sweeping arrow wing -->
+          <path d="M5 23L16 14C30 14 45 10 59 4L50 25L49 16C37 20 22 23 5 23Z" fill="url(#tb-top-${suffix})" />
+          <!-- Middle angled wing -->
+          <path d="M12 36L21 28C31 27 40 23 48 18L36 47L36 28C29 32 21 35 12 36Z" fill="url(#tb-mid-${suffix})" />
+          <!-- Lower vertical base stem -->
+          <path d="M25 38L33 34L32 54L25 59V38Z" fill="url(#tb-stem-${suffix})" />
+        </svg>
+        <span class="font-display font-extrabold text-lg tracking-[0.06em] text-ink">TOBEST</span>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * CORE CAPABILITIES DATA (4 INTERACTIVE PILLARS)
+     * =========================================================================
+     */
+    const CAPABILITIES = {
+      crm: {
+        kicker: '01 / CRM ARCHITECTURE',
+        title: 'GoHighLevel & CRM Architecture',
+        summary: 'We turn cluttered contact databases into structured revenue pipelines with clean attribution, automated lead routing, and two-way communication triggers.',
+        useCases: [
+          'Full GoHighLevel sub-account setup, snapshot deployment, and white-label onboarding.',
+          'HubSpot & Zoho CRM pipeline restructuring for B2B sales, consulting, and clinics.',
+          'Automated speed-to-lead SMS/email triggers and no-show appointment recovery.',
+        ],
+        deliverables: [
+          'Custom pipeline stages, deal values, and automated stage movement rules',
+          'Lead distribution, calendar booking routing, and internal Slack/email alerts',
+          'Two-way SMS & email workflows with custom field mapping and database hygiene',
+          'Reusable GHL snapshots and clear team operating documentation',
+        ],
+        tools: ['GoHighLevel', 'HubSpot', 'Zoho CRM', 'ActiveCampaign'],
+        scopePreset: 'Full Revenue Architecture',
+      },
+      automation: {
+        kicker: '02 / INTEGRATIONS & APIS',
+        title: 'Workflow Automation & APIs',
+        summary: 'We eliminate manual busywork by connecting your checkout, CRM, course portals, and support desks through resilient webhooks and multi-step automation.',
+        useCases: [
+          'Zero-touch post-purchase fulfillment from Stripe or ThriveCart into Heartbeat, Kajabi, or custom LMS.',
+          'Complex multi-app data syncing with conditional logic filters and error-handling fallbacks.',
+          'Automated multi-brand customer support routing into shared helpdesk inboxes.',
+        ],
+        deliverables: [
+          'Multi-step scenarios across Zapier, Make.com, and Pabbly Connect',
+          'Custom webhook routing, JSON payload formatting, and REST API endpoints',
+          'Checkout-to-membership provisioning and CRM tagging pipelines',
+          'Support inbox routing, automated ticket tagging, and ops notifications',
+        ],
+        tools: ['Zapier', 'Make.com', 'Pabbly Connect', 'Webhooks & REST APIs', 'ThriveCart', 'Stripe'],
+        scopePreset: 'Focused System Sprint',
+      },
+      funnels: {
+        kicker: '03 / CONVERSION SYSTEMS',
+        title: 'Conversion, Sales & Webinar Funnels',
+        summary: 'High-converting acquisition and launch funnels engineered for clean tracking, smooth checkout, and tight backend CRM integration.',
+        useCases: [
+          'Live and evergreen webinar funnels with registration, SMS/email reminders, and replay logic.',
+          'Digital product, course, and e-book launch funnels with upsells and automated delivery.',
+          'High-ticket application and qualification funnels for coaches, agencies, and advisors.',
+        ],
+        deliverables: [
+          'Conversion-focused landing, registration, sales, and checkout pages',
+          'Automated show-up reminders, attendance tagging, and replay follow-ups',
+          'Pixel, UTM, and conversion event tracking plus A/B testing readiness',
+          'Seamless handoff from funnel opt-in straight into CRM and email sequences',
+        ],
+        tools: ['ClickFunnels', 'Systeme.io', 'GoHighLevel', 'Kajabi', 'FlexiFunnel', 'WordPress'],
+        scopePreset: 'Focused System Sprint',
+      },
+      email: {
+        kicker: '04 / LIFECYCLE & DELIVERABILITY',
+        title: 'Lifecycle Email & Deliverability',
+        summary: 'Behavioral email revenue systems backed by rock-solid domain authentication so your campaigns and automated flows land in the primary inbox.',
+        useCases: [
+          'E-commerce revenue flows in Klaviyo and Omnisend: welcome, browse/cart abandonment, and win-back.',
+          'SaaS trial activation, onboarding sequences, and retention drips in ActiveCampaign or Brevo.',
+          'Multi-domain sending setup and DNS authentication (SPF, DKIM, DMARC) in Cloudflare.',
+        ],
+        deliverables: [
+          'Behavioral automation flows: welcome drips, abandoned cart, post-purchase & re-engagement',
+          'Full technical DNS readiness: SPF, DKIM, DMARC, and custom sending domains',
+          'Audience segmentation, list hygiene, and sunset policies to protect sender reputation',
+          'Clean responsive email templates built for readability and clicks',
+        ],
+        tools: ['Klaviyo', 'Omnisend', 'ActiveCampaign', 'Brevo', 'VBOUT', 'Mailchimp', 'Cloudflare DNS'],
+        scopePreset: 'Focused System Sprint',
+      },
+    };
+
+    /**
+     * =========================================================================
+     * 24-PLATFORM ECOSYSTEM DATA
+     * =========================================================================
+     */
+    const PLATFORMS = [
+      // CRMs & Funnels (8)
+      { name: 'GoHighLevel (GHL)', cat: 'crm', desc: 'Full CRM pipelines, snapshots, funnels, and two-way SMS/email automation.' },
+      { name: 'HubSpot', cat: 'crm', desc: 'B2B deal pipelines, lead scoring, lifecycle stages, and automated sequences.' },
+      { name: 'Zoho CRM', cat: 'crm', desc: 'Custom modules, lead routing rules, and operational workflow automation.' },
+      { name: 'ClickFunnels', cat: 'crm', desc: 'High-converting sales, webinar, and multi-step launch funnel architecture.' },
+      { name: 'Systeme.io', cat: 'crm', desc: 'All-in-one funnels, course delivery, tagging, and automated email drips.' },
+      { name: 'Kajabi', cat: 'crm', desc: 'Course & membership portals, checkout pipelines, and student onboarding.' },
+      { name: 'FlexiFunnel', cat: 'crm', desc: 'Fast-loading digital product and webinar funnels with clean tracking.' },
+      { name: 'WordPress', cat: 'crm', desc: 'Conversion landing pages, lead capture forms, and CRM/email integrations.' },
+
+      // Automation & APIs (4)
+      { name: 'Zapier', cat: 'automation', desc: 'Multi-step Zaps, conditional paths, and real-time cross-app data syncing.' },
+      { name: 'Make.com', cat: 'automation', desc: 'Complex visual scenarios, routers, iterators, and custom HTTP/JSON logic.' },
+      { name: 'Pabbly Connect', cat: 'automation', desc: 'Cost-effective webhook routing and automated membership fulfillment.' },
+      { name: 'Webhooks & REST APIs', cat: 'automation', desc: 'Direct platform-to-platform bridges when native integrations fall short.' },
+
+      // Email & Lifecycle (6)
+      { name: 'Klaviyo', cat: 'email', desc: 'E-commerce segmentation, abandoned cart recovery, and revenue flows.' },
+      { name: 'Omnisend', cat: 'email', desc: 'Omnichannel email & SMS lifecycle automation for online stores.' },
+      { name: 'ActiveCampaign', cat: 'email', desc: 'Deep behavioral tagging, conditional nurture, and CRM-linked email flows.' },
+      { name: 'Brevo', cat: 'email', desc: 'Transactional email setup, WordPress sync, and automated lead nurturing.' },
+      { name: 'VBOUT', cat: 'email', desc: 'Multi-domain email operations, campaign automation, and lead tracking.' },
+      { name: 'Mailchimp', cat: 'email', desc: 'Audience hygiene, tagged customer journeys, and clean launch broadcasts.' },
+
+      // Commerce & Operations (6)
+      { name: 'Stripe', cat: 'commerce', desc: 'Payment triggers, subscription webhooks, and failed-payment recovery.' },
+      { name: 'ThriveCart', cat: 'commerce', desc: 'High-converting checkouts, upsells, and instant course/community access.' },
+      { name: 'Shopify', cat: 'commerce', desc: 'Storefront-to-Klaviyo/Omnisend data sync and post-purchase automation.' },
+      { name: 'WooCommerce', cat: 'commerce', desc: 'Order-triggered CRM tagging, email flows, and fulfillment webhooks.' },
+      { name: 'Heartbeat', cat: 'commerce', desc: 'Automated community onboarding, group role assignment, and member sync.' },
+      { name: 'ThriveDesk & Cloudflare', cat: 'commerce', desc: 'Multi-brand support routing, DNS records (SPF/DKIM/DMARC), and Notion ops.' },
+    ];
+
+    /**
+     * =========================================================================
+     * 6 DIVERSE CASE STUDIES DATA
+     * =========================================================================
+     */
+    const CASE_STUDIES = [
+      {
+        id: 'webinar',
+        category: 'crm-funnels',
+        categoryLabel: 'CRM & Funnels',
+        title: 'AI Webinar & Educational Program Funnel',
+        shortStack: 'ClickFunnels · Email & SMS Automation',
+        bottleneck: 'An online education brand launching a new webinar and program needed a complete registration-to-enrollment funnel that didn’t leak registrants between signup, attendance, and replay follow-ups.',
+        architecture: [
+          'Built the full ClickFunnels registration, confirmation, sales, and checkout flow.',
+          'Implemented timed email and SMS reminder sequences plus segmented replay logic.',
+          'Added buyer tracking and post-purchase automation triggers to streamline enrollment.',
+        ],
+        stack: ['ClickFunnels', 'Email Automation', 'SMS Reminders', 'Buyer Tracking'],
+        handover: 'Delivered fully tested across live registration and purchase paths with clean naming conventions and walkthrough documentation.',
+        scopePreset: 'Focused System Sprint',
+      },
+      {
+        id: 'winery',
+        category: 'crm-funnels',
+        categoryLabel: 'CRM & Funnels',
+        title: 'Winery Cash Flow Funnel & Lead Automation',
+        shortStack: 'WordPress · Brevo · Calendar Routing',
+        bottleneck: 'A Fractional CFO serving winery owners relied on manual referrals without an automated lead-capture asset, qualification sequence, or calendar booking pipeline.',
+        architecture: [
+          'Designed an end-to-end lead magnet and qualification funnel on WordPress.',
+          'Connected form submissions directly into Brevo with automated email nurture sequences.',
+          'Integrated automated calendar routing so qualified winery owners booked discovery calls directly.',
+        ],
+        stack: ['WordPress', 'Brevo', 'Calendar Routing', 'Lead Magnet Funnel'],
+        handover: 'Documented trigger logic, email sequence timing, and form-to-Brevo field mapping for easy internal updates.',
+        scopePreset: 'Full Revenue Architecture',
+      },
+      {
+        id: 'ghlCoach',
+        category: 'crm-funnels',
+        categoryLabel: 'CRM & Funnels',
+        title: 'High-Ticket Fitness Coach CRM & Sales Funnel',
+        shortStack: 'GoHighLevel · Two-Way SMS & Email',
+        bottleneck: 'Inbound coaching leads were slipping through manual DMs and spreadsheets with inconsistent follow-up and high call no-show rates.',
+        architecture: [
+          'Built a dedicated GoHighLevel sales funnel and application flow.',
+          'Configured custom pipeline stages with automated movement triggers as leads booked calls.',
+          'Installed two-way SMS and email follow-up sequences plus appointment reminder workflows.',
+        ],
+        stack: ['GoHighLevel', 'Sales Funnel', 'Two-Way SMS', 'Pipeline Automation'],
+        handover: 'Packaged cleanly inside the client’s GHL sub-account with labeled workflows and a team Loom walkthrough.',
+        scopePreset: 'Full Revenue Architecture',
+      },
+      {
+        id: 'ecommerceEmail',
+        category: 'email',
+        categoryLabel: 'Email & Lifecycle',
+        title: 'E-Commerce & Lifecycle Email Revenue Engine',
+        shortStack: 'Klaviyo · Omnisend · ActiveCampaign',
+        bottleneck: 'An online brand had stagnant subscriber engagement, unsegmented campaign blasts, and missing behavioral flows leaving repeat revenue on the table.',
+        architecture: [
+          'Built behavioral welcome, abandoned cart recovery, and post-purchase lifecycle flows.',
+          'Implemented engagement-based audience segmentation and list hygiene rules.',
+          'Optimized campaign cadence and structure—helping scale active engaged subscribers from 1,200 to 8,500+.',
+        ],
+        stack: ['Klaviyo', 'Omnisend', 'ActiveCampaign', 'Lifecycle Flows'],
+        handover: 'Delivered modular email templates, documented segment definitions, and a repeatable campaign checklist.',
+        scopePreset: 'Ongoing Systems Partner',
+      },
+      {
+        id: 'postPurchase',
+        category: 'automation',
+        categoryLabel: 'Automation & APIs',
+        title: 'Zero-Touch Post-Purchase Onboarding & API Sync',
+        shortStack: 'GoHighLevel · Pabbly / Zapier / Make · ThriveCart · Heartbeat',
+        bottleneck: 'Every new customer purchase required manual account creation, CRM tagging, and community invitations across four separate platforms.',
+        architecture: [
+          'Built multi-platform webhook routing connecting ThriveCart checkout events directly to GoHighLevel.',
+          'Automated instant member provisioning and group assignment inside Heartbeat via Pabbly Connect / Zapier / Make.',
+          'Added conditional logic filters and fallback alerts so no buyer onboarding ever stalled silently.',
+        ],
+        stack: ['GoHighLevel', 'Pabbly Connect', 'Zapier', 'Make.com', 'ThriveCart', 'Heartbeat'],
+        handover: 'End-to-end tested with live test transactions and documented with a visual webhook flow map.',
+        scopePreset: 'Focused System Sprint',
+      },
+      {
+        id: 'multiBrandOps',
+        category: 'email',
+        categoryLabel: 'Email & Lifecycle',
+        title: 'Multi-Brand Email Deliverability & Support Ops',
+        shortStack: 'VBOUT · Cloudflare DNS · ThriveDesk · Notion',
+        bottleneck: 'Managing multiple brand domains created fragmented email sending setups, unrouted customer inquiries, and scattered operational documentation.',
+        architecture: [
+          'Configured custom sending domains and DNS authentication records (SPF, DKIM, DMARC) in Cloudflare and VBOUT.',
+          'Troubleshot and unified multi-domain email forwarding into structured ThriveDesk support queues.',
+          'Organized scattered business assets and operational workflows into a clean Notion workspace.',
+        ],
+        stack: ['VBOUT', 'Cloudflare DNS', 'ThriveDesk', 'Notion'],
+        handover: 'Verified live message routing across all brand domains and delivered a centralized Notion ops guide.',
+        scopePreset: 'Focused System Sprint',
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * 7 COMPREHENSIVE FAQ ITEMS
+     * =========================================================================
+     */
+    const FAQ_ITEMS = [
+      {
+        q: 'Which platforms do you work with—do we need to migrate to GoHighLevel?',
+        a: 'No migration is required unless it genuinely simplifies your stack. We build directly inside the platforms you already use—including GoHighLevel, HubSpot, Zoho CRM, ClickFunnels, Systeme.io, Kajabi, Klaviyo, Omnisend, ActiveCampaign, Brevo, Zapier, Make.com, Pabbly Connect, ThriveCart, and Stripe. If you do want to consolidate onto GHL or another CRM, we handle clean migrations with zero data loss.',
+      },
+      {
+        q: 'Can you audit and fix an existing messy CRM, broken Zapier/Make workflows, or low email open rates?',
+        a: 'Yes—a large portion of our work starts with untangling existing systems. We audit your current pipelines, webhook logs, DNS authentication, and email segments to pinpoint exactly where leads or revenue are leaking, then clean up and stabilize the architecture.',
+      },
+      {
+        q: 'How long does a typical funnel, CRM, or automation build take?',
+        a: 'A Focused System Sprint (such as a single sales/webinar funnel, a multi-app Zapier/Make integration, or a deliverability overhaul) typically takes 5 to 10 business days. A Full Revenue Architecture connecting your CRM, funnels, lifecycle email, and onboarding generally takes 2 to 4 weeks depending on scope.',
+      },
+      {
+        q: 'Do we keep full ownership of all accounts, workflows, and documentation?',
+        a: '100%. Everything is built directly inside your own software accounts and domains. Upon completion, you retain full administrative ownership along with clear Loom walkthroughs and written SOPs so your team is never locked in.',
+      },
+      {
+        q: 'How do you test automations before launch so leads aren’t lost?',
+        a: 'We never ship untested workflows. Before launch, we run end-to-end live QA across every form opt-in, test transaction, webhook payload, conditional branch, CRM stage update, and confirmation email to verify that data lands cleanly in every destination.',
+      },
+      {
+        q: 'Do you handle email deliverability and technical DNS setup (SPF, DKIM, DMARC)?',
+        a: 'Yes. We configure custom sending domains, SPF, DKIM, and DMARC records inside Cloudflare or your DNS provider, align your email platform (Klaviyo, Omnisend, Brevo, VBOUT, ActiveCampaign, or GHL), and set up list hygiene rules to protect your sender reputation.',
+      },
+      {
+        q: 'How do we get started and how does pricing work?',
+        a: 'Start by submitting a brief in the Contact section below. We’ll review your current stack and respond within one business day to schedule a focused Systems Audit call. From there, you’ll receive a transparent, fixed-scope proposal (for Sprints or Full Architecture) or a monthly retainer option for ongoing partnership.',
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * BESPOKE DARK ARCHITECTURAL SVG MOCKUPS FOR CASE STUDIES
+     * =========================================================================
+     */
+    function getCaseStudySVG(id) {
+      const svgs = {
+        webinar: `
+          <svg viewBox="0 0 480 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI Webinar Funnel schematic">
+            <rect width="480" height="300" fill="#0B0910"/>
+            <rect x="26" y="26" width="428" height="248" rx="12" fill="#14111C" stroke="rgba(255,255,255,0.08)"/>
+            <text x="48" y="58" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.4">WEBINAR FUNNEL // CLICKFUNNELS + AUTOMATION</text>
+            <rect x="48" y="88" width="104" height="118" rx="8" fill="#1A1625" stroke="rgba(255,255,255,0.09)"/>
+            <text x="100" y="142" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Registration</text>
+            <text x="100" y="160" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">UTM + SMS</text>
+            <line x1="152" y1="147" x2="186" y2="147" stroke="#DA1E61" stroke-width="1.5"/>
+            <rect x="186" y="88" width="108" height="118" rx="8" fill="#1A1625" stroke="#DA1E61" stroke-opacity="0.6"/>
+            <text x="240" y="142" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Live / Replay</text>
+            <text x="240" y="160" fill="#FF8A1D" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Timed Logic</text>
+            <line x1="294" y1="147" x2="328" y2="147" stroke="#FF8A1D" stroke-width="1.5"/>
+            <rect x="328" y="88" width="104" height="118" rx="8" fill="#1A1625" stroke="rgba(255,255,255,0.09)"/>
+            <text x="380" y="142" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Enrollment</text>
+            <text x="380" y="160" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Buyer Sync</text>
+          </svg>
+        `,
+        winery: `
+          <svg viewBox="0 0 480 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Winery Cash Flow Funnel schematic">
+            <rect width="480" height="300" fill="#0B0910"/>
+            <rect x="26" y="26" width="428" height="248" rx="12" fill="#14111C" stroke="rgba(255,255,255,0.08)"/>
+            <text x="48" y="58" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.4">FRACTIONAL CFO // WORDPRESS + BREVO</text>
+            <rect x="48" y="92" width="120" height="114" rx="8" fill="#1A1625" stroke="rgba(255,255,255,0.09)"/>
+            <text x="108" y="144" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Lead Magnet</text>
+            <text x="108" y="162" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">WordPress</text>
+            <path d="M168 149 L210 149" stroke="#DA1E61" stroke-width="1.5"/>
+            <rect x="210" y="92" width="110" height="114" rx="8" fill="#1A1625" stroke="#DA1E61" stroke-opacity="0.6"/>
+            <text x="265" y="144" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Brevo Nurture</text>
+            <text x="265" y="162" fill="#FF8A1D" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Auto Drips</text>
+            <path d="M320 149 L356 149" stroke="#FF8A1D" stroke-width="1.5"/>
+            <rect x="356" y="114" width="76" height="70" rx="8" fill="#1A1625" stroke="rgba(255,255,255,0.12)"/>
+            <text x="394" y="153" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Booked</text>
+          </svg>
+        `,
+        ghlCoach: `
+          <svg viewBox="0 0 480 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GoHighLevel Fitness Coach CRM schematic">
+            <rect width="480" height="300" fill="#0B0910"/>
+            <rect x="26" y="26" width="428" height="248" rx="12" fill="#14111C" stroke="rgba(255,255,255,0.08)"/>
+            <text x="48" y="58" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.4">GOHIGHLEVEL // PIPELINE + 2-WAY SMS</text>
+            <rect x="48" y="88" width="112" height="148" rx="8" fill="#1A1625" stroke="rgba(255,255,255,0.08)"/>
+            <text x="64" y="112" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9">NEW LEAD</text>
+            <rect x="64" y="126" width="80" height="26" rx="5" fill="#14111C" stroke="#DA1E61" stroke-opacity="0.5"/>
+            <rect x="64" y="160" width="80" height="26" rx="5" fill="#14111C" stroke="rgba(255,255,255,0.07)"/>
+            <rect x="184" y="88" width="112" height="148" rx="8" fill="#1A1625" stroke="#DA1E61" stroke-opacity="0.5"/>
+            <text x="200" y="112" fill="#FF8A1D" font-family="JetBrains Mono, monospace" font-size="9">CALL BOOKED</text>
+            <rect x="200" y="126" width="80" height="26" rx="5" fill="#14111C" stroke="rgba(255,255,255,0.1)"/>
+            <rect x="200" y="160" width="80" height="26" rx="5" fill="#14111C" stroke="rgba(255,255,255,0.1)"/>
+            <rect x="320" y="88" width="112" height="148" rx="8" fill="#1A1625" stroke="rgba(255,255,255,0.08)"/>
+            <text x="336" y="112" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9">ENROLLED</text>
+            <rect x="336" y="126" width="80" height="26" rx="5" fill="#14111C" stroke="#66199E"/>
+          </svg>
+        `,
+        ecommerceEmail: `
+          <svg viewBox="0 0 480 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ecommerce Lifecycle Email Engine schematic">
+            <rect width="480" height="300" fill="#0B0910"/>
+            <rect x="26" y="26" width="428" height="248" rx="12" fill="#14111C" stroke="rgba(255,255,255,0.08)"/>
+            <text x="48" y="58" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.4">LIFECYCLE ENGINE // KLAVIYO + OMNISEND</text>
+            <path d="M56 218 Q140 200 205 162 T340 112 T424 88" fill="none" stroke="#DA1E61" stroke-width="2"/>
+            <circle cx="205" cy="162" r="4" fill="#DA1E61"/>
+            <circle cx="340" cy="112" r="4" fill="#FF8A1D"/>
+            <circle cx="424" cy="88" r="4.5" fill="#F4F3F8"/>
+            <rect x="52" y="86" width="160" height="58" rx="8" fill="#1A1625" stroke="rgba(255,255,255,0.09)"/>
+            <text x="68" y="110" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9">ENGAGED SUBSCRIBERS</text>
+            <text x="68" y="131" fill="#F4F3F8" font-family="Syne, sans-serif" font-size="15" font-weight="700">1,200 &rarr; 8,500+</text>
+          </svg>
+        `,
+        postPurchase: `
+          <svg viewBox="0 0 480 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Post-Purchase Automation and API Sync schematic">
+            <rect width="480" height="300" fill="#0B0910"/>
+            <rect x="26" y="26" width="428" height="248" rx="12" fill="#14111C" stroke="rgba(255,255,255,0.08)"/>
+            <text x="48" y="58" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.4">WEBHOOK SYNC // THRIVECART &rarr; API &rarr; PORTAL</text>
+            <rect x="48" y="122" width="104" height="60" rx="8" fill="#1A1625" stroke="rgba(255,255,255,0.1)"/>
+            <text x="100" y="156" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">ThriveCart</text>
+            <line x1="152" y1="152" x2="192" y2="152" stroke="#DA1E61" stroke-width="1.5"/>
+            <rect x="192" y="114" width="108" height="76" rx="10" fill="#1A1625" stroke="#DA1E61" stroke-opacity="0.65"/>
+            <text x="246" y="148" fill="#FF8A1D" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">WEBHOOK HUB</text>
+            <text x="246" y="166" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Pabbly / Make</text>
+            <path d="M300 152 L338 108 M300 152 L338 152 M300 152 L338 196" stroke="rgba(255,255,255,0.22)" stroke-width="1.3"/>
+            <rect x="338" y="90" width="94" height="34" rx="6" fill="#1A1625" stroke="rgba(255,255,255,0.09)"/>
+            <text x="385" y="111" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">GoHighLevel</text>
+            <rect x="338" y="135" width="94" height="34" rx="6" fill="#1A1625" stroke="rgba(255,255,255,0.09)"/>
+            <text x="385" y="156" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">Heartbeat</text>
+            <rect x="338" y="180" width="94" height="34" rx="6" fill="#1A1625" stroke="rgba(255,255,255,0.09)"/>
+            <text x="385" y="201" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="10" text-anchor="middle">Onboarding</text>
+          </svg>
+        `,
+        multiBrandOps: `
+          <svg viewBox="0 0 480 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-Brand Email Deliverability and Support Ops schematic">
+            <rect width="480" height="300" fill="#0B0910"/>
+            <rect x="26" y="26" width="428" height="248" rx="12" fill="#14111C" stroke="rgba(255,255,255,0.08)"/>
+            <text x="48" y="58" fill="#9A95A8" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.4">DELIVERABILITY &amp; OPS // CLOUDFLARE + THRIVEDESK</text>
+            <rect x="48" y="88" width="166" height="44" rx="7" fill="#1A1625" stroke="#DA1E61" stroke-opacity="0.55"/>
+            <text x="131" y="114" fill="#F4F3F8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">SPF · DKIM · DMARC</text>
+            <rect x="48" y="144" width="166" height="44" rx="7" fill="#1A1625" stroke="rgba(255,255,255,0.09)"/>
+            <text x="131" y="170" fill="#9A95A8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">VBOUT Sending Domains</text>
+            <rect x="48" y="200" width="166" height="44" rx="7" fill="#1A1625" stroke="rgba(255,255,255,0.09)"/>
+            <text x="131" y="226" fill="#9A95A8" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Notion Ops Workspace</text>
+            <path d="M214 110 L276 160 M214 166 L276 160" stroke="#DA1E61" stroke-width="1.4"/>
+            <rect x="276" y="118" width="154" height="84" rx="10" fill="#1A1625" stroke="#FF8A1D" stroke-opacity="0.55"/>
+            <text x="353" y="153" fill="#FF8A1D" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">UNIFIED ROUTING</text>
+            <text x="353" y="173" fill="#F4F3F8" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" text-anchor="middle">ThriveDesk Inbox</text>
+          </svg>
+        `,
+      };
+      return svgs[id] || svgs.webinar;
+    }
+
+    /**
+     * =========================================================================
+     * SCULPTURAL HERO NODE-AND-SIGNAL TOPOLOGY CANVAS
+     * =========================================================================
+     */
+    function initHeroTopology() {
+      const canvas = document.getElementById('topology-canvas');
+      const wrap = document.getElementById('hero-topology-wrap');
+      if (!canvas || !wrap) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let w = 0;
+      let h = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // 5 architectural nodes in normalized coordinates
+      const nodes = [
+        { label: 'FUNNEL', x: 0.16, y: 0.28 },
+        { label: 'CRM', x: 0.50, y: 0.20 },
+        { label: 'API WEBHOOK', x: 0.50, y: 0.52 },
+        { label: 'EMAIL / LIFECYCLE', x: 0.84, y: 0.34 },
+        { label: 'FULFILLMENT', x: 0.78, y: 0.76 },
+        { label: 'ANALYTICS', x: 0.22, y: 0.74 },
+      ];
+
+      // Directed curved edges
+      const edges = [
+        { from: 0, to: 1, cpOffset: -0.06, color: '#DA1E61' },
+        { from: 0, to: 2, cpOffset: 0.05,  color: '#66199E' },
+        { from: 1, to: 2, cpOffset: 0.0,   color: '#DA1E61' },
+        { from: 1, to: 3, cpOffset: -0.05, color: '#FF8A1D' },
+        { from: 2, to: 3, cpOffset: 0.04,  color: '#DA1E61' },
+        { from: 2, to: 4, cpOffset: 0.05,  color: '#FF8A1D' },
+        { from: 5, to: 2, cpOffset: -0.04, color: '#66199E' },
+        { from: 3, to: 4, cpOffset: 0.06,  color: '#DA1E61' },
+      ];
+
+      const pulses = edges.map((e, i) => ({
+        edgeIndex: i,
+        t: (i * 0.17) % 1,
+        speed: 0.0028 + (i % 3) * 0.0007,
+      }));
+
+      function resize() {
+        const rect = wrap.getBoundingClientRect();
+        w = Math.max(rect.width, 280);
+        h = Math.max(rect.height, 240);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function quadPoint(p0, cp, p1, t) {
+        const inv = 1 - t;
+        return {
+          x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+          y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y,
+        };
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle architectural grid lines
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+        ctx.lineWidth = 1;
+        const step = 44;
+        for (let x = step; x < w; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = step; y < h; y += step) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        ctx.restore();
+
+        // Compute pixel coords
+        const pts = nodes.map((n) => ({ label: n.label, x: n.x * w, y: n.y * h }));
+
+        // Draw curved wireframe edges
+        edges.forEach((e) => {
+          const p0 = pts[e.from];
+          const p1 = pts[e.to];
+          const cp = {
+            x: (p0.x + p1.x) / 2,
+            y: (p0.y + p1.y) / 2 + e.cpOffset * h,
+          };
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Draw moving warm crimson/amber signal pulses
+        pulses.forEach((p) => {
+          p.t = (p.t + p.speed) % 1;
+          const e = edges[p.edgeIndex];
+          const p0 = pts[e.from];
+          const p1 = pts[e.to];
+          const cp = {
+            x: (p0.x + p1.x) / 2,
+            y: (p0.y + p1.y) / 2 + e.cpOffset * h,
+          };
+          const pos = quadPoint(p0, cp, p1, p.t);
+
+          const grad = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, 14);
+          grad.addColorStop(0, e.color);
+          grad.addColorStop(1, 'rgba(7, 6, 10, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 14, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#F4F3F8';
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Draw architectural node anchors & crisp monospace labels
+        pts.forEach((pt, idx) => {
+          const isHub = idx === 2;
+          ctx.save();
+          ctx.fillStyle = '#14111C';
+          ctx.strokeStyle = isHub ? '#DA1E61' : 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = isHub ? 1.6 : 1;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, isHub ? 8 : 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = isHub ? '#FF8A1D' : '#F4F3F8';
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, isHub ? 2.8 : 2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = '500 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = isHub ? '#F4F3F8' : 'rgba(154, 149, 168, 0.9)';
+          ctx.textAlign = 'center';
+          ctx.fillText(pt.label, pt.x, pt.y + (isHub ? 24 : 20));
+          ctx.restore();
+        });
+
+        window.requestAnimationFrame(render);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      window.requestAnimationFrame(render);
+    }
+
+    /**
+     * =========================================================================
+     * UTILITIES (VIDEO PARSER & IFRAME-SAFE CLIPBOARD)
+     * =========================================================================
+     */
+    function parseVideoUrl(url) {
+      const clean = (url || '').trim();
+      if (!clean) return null;
+      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(clean)) return { type: 'video', src: clean };
+      const yt = clean.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (yt) return { type: 'iframe', src: `https://www.youtube.com/embed/${yt[1]}?rel=0` };
+      const loom = clean.match(/loom\.com\/(?:share|embed)\/([A-Za-z0-9]+)/);
+      if (loom) return { type: 'iframe', src: `https://www.loom.com/embed/${loom[1]}` };
+      const vimeo = clean.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeo) return { type: 'iframe', src: `https://player.vimeo.com/video/${vimeo[1]}` };
+      return { type: 'iframe', src: clean };
+    }
+
+    function copySafe(text, btn, defaultText) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (btn) {
+          btn.textContent = 'Copied';
+          window.setTimeout(() => { btn.textContent = defaultText; }, 1800);
+        }
+      } catch (err) {
+        console.error('Copy error:', err);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * BOOTSTRAP APPLICATION
+     * =========================================================================
+     */
+    window.addEventListener('load', () => {
+      try { initHeroTopology(); } catch (err) { console.error(err); }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        // 1. Hydrate Brand Logos
+        const hydrateLogo = (id, suffix) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const fallback = getTobestLogoSVG(suffix);
+          if (SITE_CONFIG.logoUrl && SITE_CONFIG.logoUrl.trim()) {
+            const img = document.createElement('img');
+            img.src = SITE_CONFIG.logoUrl.trim();
+            img.alt = 'Tobest Digital';
+            img.className = 'h-8 sm:h-9 w-auto max-w-[160px] object-contain';
+            img.onerror = () => { el.innerHTML = fallback; };
+            el.innerHTML = '';
+            el.appendChild(img);
+          } else {
+            el.innerHTML = fallback;
+          }
+        };
+        hydrateLogo('nav-logo-slot', 'nav');
+        hydrateLogo('footer-logo-slot', 'footer');
+
+        // Hydrate Booking & Email Links
+        const bookingTarget = (SITE_CONFIG.bookingUrl || '').trim() || '#contact';
+        document.querySelectorAll('[data-booking-link]').forEach((a) => {
+          a.setAttribute('href', bookingTarget);
+          if (bookingTarget.startsWith('http')) {
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+
+        const emailAddr = (SITE_CONFIG.email || 'hello@tobest.digital').trim();
+        const emailLink = document.getElementById('contact-email-link');
+        if (emailLink) {
+          emailLink.textContent = emailAddr;
+          emailLink.setAttribute('href', `mailto:${emailAddr}`);
+        }
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener('click', () => copySafe(emailAddr, copyEmailBtn, 'Copy'));
+        }
+
+        // Hydrate Footer Socials
+        const socialWrap = document.getElementById('footer-socials');
+        if (socialWrap && SITE_CONFIG.social) {
+          const items = [
+            { key: 'linkedin', label: 'LinkedIn' },
+            { key: 'x', label: 'X' },
+            { key: 'youtube', label: 'YouTube' },
+          ];
+          items.forEach(({ key, label }) => {
+            const url = (SITE_CONFIG.social[key] || '').trim();
+            const a = document.createElement('a');
+            a.textContent = label;
+            a.className = 'hover:text-ink transition-colors';
+            if (url) {
+              a.href = url;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+            } else {
+              a.href = '#contact';
+            }
+            socialWrap.appendChild(a);
+          });
+        }
+
+        // 2. Mobile Navigation Drawer
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const openIcon = document.getElementById('menu-open-icon');
+        const closeIcon = document.getElementById('menu-close-icon');
+        const setMobile = (open) => {
+          if (!mobileMenu || !mobileBtn) return;
+          mobileMenu.classList.toggle('hidden', !open);
+          mobileBtn.setAttribute('aria-expanded', String(open));
+          if (openIcon && closeIcon) {
+            openIcon.classList.toggle('hidden', open);
+            closeIcon.classList.toggle('hidden', !open);
+          }
+        };
+        if (mobileBtn) mobileBtn.addEventListener('click', () => setMobile(mobileMenu.classList.contains('hidden')));
+        document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => setMobile(false)));
+
+        // Helper: Scroll to Contact & Preselect Scope
+        const goToContactWithScope = (scopeVal) => {
+          const scopeSel = document.getElementById('f-scope');
+          const formEl = document.getElementById('contact-form');
+          const confEl = document.getElementById('form-confirmation');
+          if (formEl && confEl && !confEl.classList.contains('hidden')) {
+            confEl.classList.add('hidden');
+            formEl.classList.remove('hidden');
+          }
+          if (scopeSel && scopeVal) scopeSel.value = scopeVal;
+          const sec = document.getElementById('contact');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        // 3. Interactive Core Capabilities Tabs
+        const capBtns = document.querySelectorAll('.cap-tab-btn');
+        const capPanel = document.getElementById('capability-panel');
+        let activeCapScope = 'Full Revenue Architecture';
+
+        const renderCapability = (key) => {
+          const data = CAPABILITIES[key];
+          if (!data) return;
+          activeCapScope = data.scopePreset;
+
+          capBtns.forEach((btn) => {
+            const active = btn.getAttribute('data-cap-tab') === key;
+            btn.setAttribute('aria-selected', String(active));
+            if (active) {
+              btn.className = 'cap-tab-btn px-4 py-2.5 rounded-lg text-sm font-semibold brand-grad-bg text-white transition-all';
+            } else {
+              btn.className = 'cap-tab-btn px-4 py-2.5 rounded-lg text-sm font-medium bg-surface border hairline text-muted hover:text-ink hover:border-white/20 transition-all';
+            }
+          });
+
+          if (capPanel) {
+            capPanel.classList.add('opacity-50');
+            window.setTimeout(() => {
+              document.getElementById('cap-kicker').textContent = data.kicker;
+              document.getElementById('cap-title').textContent = data.title;
+              document.getElementById('cap-summary').textContent = data.summary;
+
+              const uc = document.getElementById('cap-usecases');
+              uc.innerHTML = '';
+              data.useCases.forEach((item) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2.5';
+                li.innerHTML = `<span class="text-brandAmber font-mono mt-0.5">&rarr;</span><span></span>`;
+                li.querySelector('span:last-child').textContent = item;
+                uc.appendChild(li);
+              });
+
+              const del = document.getElementById('cap-deliverables');
+              del.innerHTML = '';
+              data.deliverables.forEach((item) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2.5';
+                li.innerHTML = `<span class="text-brandMagenta font-mono">+</span><span></span>`;
+                li.querySelector('span:last-child').textContent = item;
+                del.appendChild(li);
+              });
+
+              const tools = document.getElementById('cap-tools');
+              tools.innerHTML = '';
+              data.tools.forEach((t) => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 rounded-md bg-surface border hairline font-mono text-xs text-ink/90';
+                span.textContent = t;
+                tools.appendChild(span);
+              });
+
+              capPanel.classList.remove('opacity-50');
+            }, 90);
+          }
+        };
+
+        capBtns.forEach((btn) => btn.addEventListener('click', () => renderCapability(btn.getAttribute('data-cap-tab'))));
+        renderCapability('crm');
+
+        const capInquireBtn = document.getElementById('cap-inquire-btn');
+        if (capInquireBtn) capInquireBtn.addEventListener('click', () => goToContactWithScope(activeCapScope));
+
+        // 4. Filterable 24-Platform Ecosystem Grid
+        const platGrid = document.getElementById('platform-grid');
+        const platBtns = document.querySelectorAll('.plat-filter-btn');
+
+        const renderPlatforms = (filter) => {
+          platBtns.forEach((btn) => {
+            const active = btn.getAttribute('data-plat-filter') === filter;
+            if (active) {
+              btn.className = 'plat-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold brand-grad-bg text-white transition-all';
+            } else {
+              btn.className = 'plat-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-elevated border hairline text-muted hover:text-ink hover:border-white/20 transition-all';
+            }
+          });
+
+          if (!platGrid) return;
+          platGrid.innerHTML = '';
+          const filtered = filter === 'all' ? PLATFORMS : PLATFORMS.filter((p) => p.cat === filter);
+          filtered.forEach((p) => {
+            const card = document.createElement('div');
+            card.className = 'card-surface rounded-xl p-5 space-y-2';
+            const title = document.createElement('div');
+            title.className = 'font-display font-bold text-sm sm:text-base text-ink';
+            title.textContent = p.name;
+            const desc = document.createElement('p');
+            desc.className = 'text-xs text-muted leading-relaxed';
+            desc.textContent = p.desc;
+            card.appendChild(title);
+            card.appendChild(desc);
+            platGrid.appendChild(card);
+          });
+        };
+
+        platBtns.forEach((btn) => btn.addEventListener('click', () => renderPlatforms(btn.getAttribute('data-plat-filter'))));
+        renderPlatforms('all');
+
+        // 5. Filterable Selected Work Grid & Slide-Over Case Drawer
+        const workGrid = document.getElementById('work-grid');
+        const workBtns = document.querySelectorAll('.work-filter-btn');
+        const caseModal = document.getElementById('case-modal');
+        const cmBackdrop = document.getElementById('cm-backdrop');
+        const cmClose = document.getElementById('cm-close');
+        const cmCta = document.getElementById('cm-cta');
+        let activeCaseScope = 'Full Revenue Architecture';
+
+        const hydrateCaseVisual = (container, item) => {
+          const url = (SITE_CONFIG.caseStudyImages && SITE_CONFIG.caseStudyImages[item.id] || '').trim();
+          const fallback = () => { container.innerHTML = getCaseStudySVG(item.id); };
+          if (url) {
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = `${item.title} preview`;
+            img.className = 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]';
+            img.onerror = fallback;
+            container.innerHTML = '';
+            container.appendChild(img);
+          } else {
+            fallback();
+          }
+        };
+
+        const openCaseDrawer = (item) => {
+          if (!caseModal) return;
+          activeCaseScope = item.scopePreset;
+          document.getElementById('cm-category').textContent = item.categoryLabel;
+          document.getElementById('cm-title').textContent = item.title;
+          document.getElementById('cm-bottleneck').textContent = item.bottleneck;
+          document.getElementById('cm-handover').textContent = item.handover;
+          hydrateCaseVisual(document.getElementById('cm-visual'), item);
+
+          const archEl = document.getElementById('cm-architecture');
+          archEl.innerHTML = '';
+          item.architecture.forEach((step) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            li.innerHTML = `<span class="text-brandMagenta font-mono">+</span><span></span>`;
+            li.querySelector('span:last-child').textContent = step;
+            archEl.appendChild(li);
+          });
+
+          const stackEl = document.getElementById('cm-stack');
+          stackEl.innerHTML = '';
+          item.stack.forEach((t) => {
+            const span = document.createElement('span');
+            span.className = 'px-3 py-1 rounded-md bg-elevated border hairline font-mono text-xs text-ink/90';
+            span.textContent = t;
+            stackEl.appendChild(span);
+          });
+
+          caseModal.classList.remove('hidden');
+          document.body.classList.add('overflow-hidden');
+        };
+
+        const closeCaseDrawer = () => {
+          if (!caseModal) return;
+          caseModal.classList.add('hidden');
+          document.body.classList.remove('overflow-hidden');
+        };
+
+        const renderWork = (filter) => {
+          workBtns.forEach((btn) => {
+            const active = btn.getAttribute('data-work-filter') === filter;
+            if (active) {
+              btn.className = 'work-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold brand-grad-bg text-white transition-all';
+            } else {
+              btn.className = 'work-filter-btn px-3.5 py-2 rounded-lg text-xs font-medium bg-surface border hairline text-muted hover:text-ink hover:border-white/20 transition-all';
+            }
+          });
+
+          if (!workGrid) return;
+          workGrid.innerHTML = '';
+          const items = filter === 'all' ? CASE_STUDIES : CASE_STUDIES.filter((c) => c.category === filter);
+
+          items.forEach((item) => {
+            const card = document.createElement('article');
+            card.className = 'card-surface group rounded-2xl overflow-hidden cursor-pointer flex flex-col';
+
+            const frame = document.createElement('div');
+            frame.className = 'relative w-full aspect-[16/10] bg-canvas border-b hairline overflow-hidden';
+            const vis = document.createElement('div');
+            vis.className = 'w-full h-full';
+            hydrateCaseVisual(vis, item);
+            frame.appendChild(vis);
+
+            const plusBtn = document.createElement('button');
+            plusBtn.type = 'button';
+            plusBtn.setAttribute('aria-label', `Inspect ${item.title}`);
+            plusBtn.className = 'absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-canvas/85 border border-white/15 text-ink flex items-center justify-center backdrop-blur-xs transition-all duration-200 group-hover:bg-brandMagenta group-hover:border-brandMagenta group-hover:text-white';
+            plusBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>`;
+            frame.appendChild(plusBtn);
+
+            const body = document.createElement('div');
+            body.className = 'p-5 space-y-1.5';
+            const cat = document.createElement('div');
+            cat.className = 'font-mono text-[10px] uppercase tracking-wider text-brandAmber';
+            cat.textContent = item.categoryLabel;
+            const title = document.createElement('h3');
+            title.className = 'font-display font-bold text-base sm:text-lg text-ink leading-snug';
+            title.textContent = item.title;
+            const stack = document.createElement('p');
+            stack.className = 'text-xs text-muted pt-1';
+            stack.textContent = item.shortStack;
+
+            body.appendChild(cat);
+            body.appendChild(title);
+            body.appendChild(stack);
+
+            card.appendChild(frame);
+            card.appendChild(body);
+            card.addEventListener('click', () => openCaseDrawer(item));
+            workGrid.appendChild(card);
+          });
+        };
+
+        workBtns.forEach((btn) => btn.addEventListener('click', () => renderWork(btn.getAttribute('data-work-filter'))));
+        renderWork('all');
+
+        if (cmClose) cmClose.addEventListener('click', closeCaseDrawer);
+        if (cmBackdrop) cmBackdrop.addEventListener('click', closeCaseDrawer);
+        if (cmCta) cmCta.addEventListener('click', () => { closeCaseDrawer(); goToContactWithScope(activeCaseScope); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCaseDrawer(); });
+
+        // Engagement Model Triggers
+        document.querySelectorAll('.scope-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => goToContactWithScope(btn.getAttribute('data-scope-preset')));
+        });
+
+        // 6. Video Testimonial Slot
+        const videoSlot = document.getElementById('video-testimonial-slot');
+        if (videoSlot) {
+          const parsed = parseVideoUrl(SITE_CONFIG.testimonialVideoUrl);
+          if (parsed) {
+            if (parsed.type === 'video') {
+              const v = document.createElement('video');
+              v.src = parsed.src;
+              v.controls = true;
+              v.playsInline = true;
+              v.className = 'w-full h-full object-cover bg-black';
+              if (SITE_CONFIG.testimonialVideoPoster) v.poster = SITE_CONFIG.testimonialVideoPoster;
+              videoSlot.innerHTML = '';
+              videoSlot.appendChild(v);
+            } else {
+              const iframe = document.createElement('iframe');
+              iframe.src = parsed.src;
+              iframe.title = 'Client Video Testimonial';
+              iframe.className = 'w-full h-full border-0';
+              iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+              iframe.setAttribute('allowfullscreen', '');
+              videoSlot.innerHTML = '';
+              videoSlot.appendChild(iframe);
+            }
+          } else {
+            const poster = (SITE_CONFIG.testimonialVideoPoster || '').trim();
+            videoSlot.innerHTML = `
+              ${poster ? `<img src="${poster}" alt="Video preview" class="absolute inset-0 w-full h-full object-cover opacity-35" onerror="this.style.display='none'"/>` : ''}
+              <div class="relative z-10 flex flex-col items-center justify-center p-6 text-center">
+                <button id="vid-info-btn" type="button" aria-label="Video setup info" class="w-14 h-14 rounded-full brand-grad-bg text-white flex items-center justify-center shadow-lg hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <p class="mt-4 font-mono text-[11px] text-muted">Video Testimonial Slot</p>
+                <p id="vid-info-tip" class="hidden mt-1.5 text-xs text-brandAmber">Paste a YouTube, Vimeo, Loom, or .mp4 URL into SITE_CONFIG.testimonialVideoUrl</p>
+              </div>
+            `;
+            const btn = document.getElementById('vid-info-btn');
+            const tip = document.getElementById('vid-info-tip');
+            if (btn && tip) btn.addEventListener('click', () => tip.classList.toggle('hidden'));
+          }
+        }
+
+        // 7. Founder Photo Slot
+        const founderSlot = document.getElementById('founder-photo-slot');
+        if (founderSlot) {
+          const fallback = () => {
+            founderSlot.innerHTML = `
+              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-elevated to-canvas">
+                <div class="w-20 h-20 rounded-full border border-brandMagenta/35 bg-surface flex items-center justify-center font-display font-extrabold text-xl text-ink tracking-tight">
+                  TO
+                </div>
+                <span class="mt-4 font-mono text-[11px] text-muted">Tobest Studio</span>
+              </div>
+            `;
+          };
+          if (SITE_CONFIG.founderPhotoUrl && SITE_CONFIG.founderPhotoUrl.trim()) {
+            const img = document.createElement('img');
+            img.src = SITE_CONFIG.founderPhotoUrl.trim();
+            img.alt = 'Tobiloba Obembe — Founder & Lead Systems Architect';
+            img.className = 'w-full h-full object-cover object-top';
+            img.onerror = fallback;
+            founderSlot.innerHTML = '';
+            founderSlot.appendChild(img);
+          } else {
+            fallback();
+          }
+        }
+
+        // 8. Comprehensive FAQ Accordion
+        const faqList = document.getElementById('faq-list');
+        if (faqList) {
+          FAQ_ITEMS.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'py-5';
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
+            btn.className = 'w-full flex items-center justify-between gap-4 text-left focus:outline-none group';
+            btn.innerHTML = `
+              <span class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-brandAmber transition-colors"></span>
+              <span class="faq-icon w-7 h-7 rounded-full border hairline bg-elevated text-muted flex items-center justify-center shrink-0 transition-transform duration-200">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+              </span>
+            `;
+            btn.querySelector('span:first-child').textContent = item.q;
+
+            const ans = document.createElement('div');
+            ans.className = `faq-answer pt-3 pr-10 text-sm sm:text-base text-muted leading-relaxed ${idx === 0 ? '' : 'hidden'}`;
+            ans.textContent = item.a;
+
+            if (idx === 0) btn.querySelector('.faq-icon').classList.add('rotate-45', 'text-brandAmber');
+
+            btn.addEventListener('click', () => {
+              const isOpen = !ans.classList.contains('hidden');
+              ans.classList.toggle('hidden', isOpen);
+              btn.setAttribute('aria-expanded', String(!isOpen));
+              const icon = btn.querySelector('.faq-icon');
+              icon.classList.toggle('rotate-45', !isOpen);
+              icon.classList.toggle('text-brandAmber', !isOpen);
+            });
+
+            row.appendChild(btn);
+            row.appendChild(ans);
+            faqList.appendChild(row);
+          });
+        }
+
+        // 9. Contact Form Platform Pills & Submission
+        const pillNames = ['GoHighLevel', 'Klaviyo', 'Omnisend', 'ClickFunnels', 'Systeme.io', 'Zapier', 'Make.com', 'Pabbly', 'HubSpot', 'Brevo', 'Other'];
+        const pillsWrap = document.getElementById('platform-pills');
+        const selectedPills = new Set();
+
+        if (pillsWrap) {
+          pillNames.forEach((name) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = name;
+            btn.className = 'px-3 py-1.5 rounded-lg border hairline bg-inputBg text-xs font-medium text-muted hover:text-ink hover:border-white/25 transition-all';
+            btn.addEventListener('click', () => {
+              if (selectedPills.has(name)) {
+                selectedPills.delete(name);
+                btn.className = 'px-3 py-1.5 rounded-lg border hairline bg-inputBg text-xs font-medium text-muted hover:text-ink hover:border-white/25 transition-all';
+              } else {
+                selectedPills.add(name);
+                btn.className = 'px-3 py-1.5 rounded-lg border border-brandMagenta bg-brandMagenta/15 text-xs font-semibold text-ink transition-all';
+              }
+            });
+            pillsWrap.appendChild(btn);
+          });
+        }
+
+        const contactForm = document.getElementById('contact-form');
+        const formErr = document.getElementById('form-error');
+        const formConf = document.getElementById('form-confirmation');
+        const submitBtn = document.getElementById('form-submit-btn');
+        const copyBriefBtn = document.getElementById('copy-brief-btn');
+        const resetFormBtn = document.getElementById('reset-form-btn');
+        let lastBrief = '';
+
+        if (contactForm) {
+          contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('f-name').value.trim();
+            const email = document.getElementById('f-email').value.trim();
+            const company = document.getElementById('f-company').value.trim() || 'Not provided';
+            const scope = document.getElementById('f-scope').value;
+            const details = document.getElementById('f-details').value.trim();
+            const platforms = selectedPills.size ? Array.from(selectedPills).join(', ') : 'Not specified';
+
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            if (!name || !emailValid || !details) {
+              if (formErr) formErr.classList.remove('hidden');
+              return;
+            }
+            if (formErr) formErr.classList.add('hidden');
+
+            lastBrief = [
+              `Name: ${name}`,
+              `Work Email: ${email}`,
+              `Company / Website: ${company}`,
+              `Engagement Scope: ${scope}`,
+              `Platforms: ${platforms}`,
+              ``,
+              `Project / Bottleneck Details:`,
+              details,
+            ].join('\n');
+
+            const webhook = (SITE_CONFIG.webhookUrl || '').trim();
+            let sent = false;
+            if (webhook) {
+              try {
+                if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting...'; }
+                const res = await fetch(webhook, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ name, email, company, scope, platforms, details }),
+                });
+                sent = res.ok;
+              } catch (err) {
+                console.error('Webhook failed:', err);
+              } finally {
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Systems Brief'; }
+              }
+            }
+
+            document.getElementById('confirm-title').textContent = sent
+              ? 'Brief received—we’ll be in touch shortly.'
+              : 'Thank you—your project brief is ready.';
+            document.getElementById('confirm-desc').textContent = sent
+              ? 'Your systems brief has been logged directly. We reply within one business day.'
+              : `Send this brief directly to ${emailAddr} via your email client, or copy it below.`;
+            document.getElementById('confirm-brief').textContent = lastBrief;
+
+            const mailto = document.getElementById('confirm-mailto');
+            if (mailto) {
+              const subj = encodeURIComponent(`Systems Audit Inquiry (${scope}) — ${name}`);
+              const body = encodeURIComponent(lastBrief);
+              mailto.setAttribute('href', `mailto:${emailAddr}?subject=${subj}&body=${body}`);
+            }
+
+            contactForm.classList.add('hidden');
+            formConf.classList.remove('hidden');
+          });
+        }
+
+        if (copyBriefBtn) copyBriefBtn.addEventListener('click', () => copySafe(lastBrief, copyBriefBtn, 'Copy Project Brief'));
+        if (resetFormBtn) {
+          resetFormBtn.addEventListener('click', () => {
+            formConf.classList.add('hidden');
+            contactForm.classList.remove('hidden');
+          });
+        }
+
+        // 10. Scroll Reveal & Back-to-Top Controls
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          reveals.forEach((el) => obs.observe(el));
+        } else {
+          reveals.forEach((el) => el.classList.add('is-visible'));
+        }
+
+        const floatingTop = document.getElementById('floating-top-btn');
+        const footerTop = document.getElementById('footer-top-btn');
+        const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (footerTop) footerTop.addEventListener('click', scrollToTop);
+        if (floatingTop) {
+          floatingTop.addEventListener('click', scrollToTop);
+          window.addEventListener('scroll', () => {
+            const show = window.scrollY > 450;
+            floatingTop.classList.toggle('opacity-0', !show);
+            floatingTop.classList.toggle('pointer-events-none', !show);
+            floatingTop.classList.toggle('translate-y-2', !show);
+          }, { passive: true });
+        }
+      } catch (err) {
+        console.error('App initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
