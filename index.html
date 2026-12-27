@@ -234,7 +234,7 @@ document.querySelectorAll('[data-image]').forEach(img=>{
  const id=img.dataset.image,custom=id==='tobi-obembe'?cfg.founderPhotoUrl:cfg.caseStudyImages[fields[id]||id];
  if(!custom&&!cfg.autoImages)return;
  img.onload=()=>{img.hidden=false;if(img.parentNode.classList.contains('proof'))img.parentNode.hidden=false};
- img.onerror=()=>img.remove();img.src=custom||'images/'+id+'.webp'
+ img.onerror=()=>img.remove();img.src=custom||id+'.webp'
 });
 const vid=cfg.testimonialVideoUrl;
 if(vid&&$('#video')){
